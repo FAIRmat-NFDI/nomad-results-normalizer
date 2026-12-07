@@ -26,7 +26,7 @@ maintainers = [
 license = { file = "LICENSE" }
 dependencies = [
     "nomad-lab>=1.3.10",
-    "nomad-simulations @ git+https://github.com/FAIRmat-NFDI/nomad-simulations.git@rename/atomstate",
+    "nomad-simulations>=0.11.0",
     "nomad-schema-plugin-run>=1.0.6",
     "nomad-schema-plugin-simulation-workflow>=1.0.11",
     "ase>=3.25.0",
