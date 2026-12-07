@@ -9,9 +9,9 @@ from nomad.datamodel import EntryArchive, EntryMetadata
 from nomad.datamodel.results import Material, Results
 from nomad.units import ureg
 from nomad.utils import get_logger
-from nomad_simulations.schema_packages.atoms_state import AtomsState, CGBeadState
 from nomad_simulations.schema_packages.general import Simulation
 from nomad_simulations.schema_packages.model_system import ModelSystem
+from nomad_simulations.schema_packages.particle_state import AtomState, CGBeadState
 
 from nomad_results_normalizer.normalizers.material import MaterialNormalizer
 
@@ -34,7 +34,7 @@ def create_test_system(
 
     # Add particle states
     for symbol in chemical_symbols:
-        state = AtomsState(chemical_symbol=symbol)
+        state = AtomState(chemical_symbol=symbol)
         system.particle_states.append(state)
 
     return system
@@ -266,7 +266,7 @@ class TestMaterialNormalizer:
 
         # Add particle states
         for symbol in ['H', 'H']:
-            state = AtomsState(chemical_symbol=symbol)
+            state = AtomState(chemical_symbol=symbol)
             system.particle_states.append(state)
 
         simulation = Simulation()

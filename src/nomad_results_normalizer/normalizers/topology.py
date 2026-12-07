@@ -59,7 +59,7 @@ from nomad.datamodel.results import (
 )
 from nomad.datamodel.results import SymmetryNew as Symmetry
 from nomad.units import ureg
-from nomad_simulations.schema_packages.atoms_state import AtomsState, ParticleState
+from nomad_simulations.schema_packages.particle_state import AtomState, ParticleState
 
 # from nomad.normalizing import Normalizer
 from structlog.stdlib import BoundLogger
@@ -199,7 +199,7 @@ def populate_topology_system_info(  # noqa: PLR0912
         if state is None:
             return 'X', 0
 
-        if isinstance(state, AtomsState):
+        if isinstance(state, AtomState):
             normalized_number = _normalize_atomic_number(
                 state.atomic_number, state.chemical_symbol
             )

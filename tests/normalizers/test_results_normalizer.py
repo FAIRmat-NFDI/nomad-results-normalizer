@@ -15,7 +15,6 @@ from nomad.datamodel.results import (
 from nomad.metainfo import Quantity
 from nomad.units import ureg
 from nomad.utils import get_logger
-from nomad_simulations.schema_packages.atoms_state import AtomsState
 from nomad_simulations.schema_packages.general import Program, Simulation
 from nomad_simulations.schema_packages.model_method import (
     BSE,
@@ -28,6 +27,7 @@ from nomad_simulations.schema_packages.model_method import (
 from nomad_simulations.schema_packages.model_system import ModelSystem
 from nomad_simulations.schema_packages.numerical_settings import SelfConsistency
 from nomad_simulations.schema_packages.outputs import Outputs, TrajectoryOutputs
+from nomad_simulations.schema_packages.particle_state import AtomState
 from nomad_simulations.schema_packages.properties import (
     AbsorptionSpectrum,
     ElectronicBandGap,
@@ -103,10 +103,10 @@ def archive_with_simulation_data():
 
     # Add particle states
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='H', atomic_number=1)
+        AtomState(chemical_symbol='H', atomic_number=1)
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='H', atomic_number=1)
+        AtomState(chemical_symbol='H', atomic_number=1)
     )
 
     # Add cell properties
@@ -142,10 +142,10 @@ def archive_with_nested_system():
         n_particles=2,
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='H', atomic_number=1)
+        AtomState(chemical_symbol='H', atomic_number=1)
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='H', atomic_number=1)
+        AtomState(chemical_symbol='H', atomic_number=1)
     )
     model_system.lattice_vectors = np.eye(3) * 10.0 * ureg.angstrom
     model_system.periodic_boundary_conditions = [True, True, True]
@@ -294,10 +294,10 @@ def test_simulation_populates_results_method():
         n_particles=2,
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.lattice_vectors = np.eye(3) * 5.43 * ureg.angstrom
     model_system.periodic_boundary_conditions = [True, True, True]
@@ -341,10 +341,10 @@ def test_simulation_skips_unsupported_method_names():
         n_particles=2,
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.lattice_vectors = np.eye(3) * 5.43 * ureg.angstrom
     model_system.periodic_boundary_conditions = [True, True, True]
@@ -386,10 +386,10 @@ def test_simulation_maps_method_details_for_gw_bse_dmft():
         n_particles=2,
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.lattice_vectors = np.eye(3) * 5.43 * ureg.angstrom
     model_system.periodic_boundary_conditions = [True, True, True]
@@ -440,10 +440,10 @@ def test_simulation_method_name_uses_first_supported_model_method():
         n_particles=2,
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.lattice_vectors = np.eye(3) * 5.43 * ureg.angstrom
     model_system.periodic_boundary_conditions = [True, True, True]
@@ -475,10 +475,10 @@ def test_simulation_maps_dft_spin_and_jacobs_ladder():
         n_particles=2,
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.lattice_vectors = np.eye(3) * 5.43 * ureg.angstrom
     model_system.periodic_boundary_conditions = [True, True, True]
@@ -529,10 +529,10 @@ def test_simulation_maps_outputs_electronic_properties():
         n_particles=2,
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.lattice_vectors = np.eye(3) * 5.43 * ureg.angstrom
     model_system.periodic_boundary_conditions = [True, True, True]
@@ -599,10 +599,10 @@ def test_simulation_uses_latest_output_for_electronic_properties():
         n_particles=2,
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.lattice_vectors = np.eye(3) * 5.43 * ureg.angstrom
     model_system.periodic_boundary_conditions = [True, True, True]
@@ -653,10 +653,10 @@ def test_simulation_prefers_representative_system_outputs_for_electronic_propert
         n_particles=2,
     )
     representative_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     representative_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     representative_system.lattice_vectors = np.eye(3) * 5.43 * ureg.angstrom
     representative_system.periodic_boundary_conditions = [True, True, True]
@@ -669,10 +669,10 @@ def test_simulation_prefers_representative_system_outputs_for_electronic_propert
         n_particles=2,
     )
     other_system.particle_states.append(
-        AtomsState(chemical_symbol='Ge', atomic_number=32)
+        AtomState(chemical_symbol='Ge', atomic_number=32)
     )
     other_system.particle_states.append(
-        AtomsState(chemical_symbol='Ge', atomic_number=32)
+        AtomState(chemical_symbol='Ge', atomic_number=32)
     )
     other_system.lattice_vectors = np.eye(3) * 5.43 * ureg.angstrom
     other_system.periodic_boundary_conditions = [True, True, True]
@@ -735,10 +735,10 @@ def test_simulation_does_not_map_band_structure_to_run_backed_results():
         n_particles=2,
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.lattice_vectors = np.eye(3) * 5.43 * ureg.angstrom
     model_system.periodic_boundary_conditions = [True, True, True]
@@ -782,10 +782,10 @@ def test_simulation_keeps_reference_energy_off_run_backed_electronic_sections():
         n_particles=2,
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.lattice_vectors = np.eye(3) * 5.43 * ureg.angstrom
     model_system.periodic_boundary_conditions = [True, True, True]
@@ -836,10 +836,10 @@ def test_simulation_does_not_map_dos_to_deprecated_results():
         n_particles=2,
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.lattice_vectors = np.eye(3) * 5.43 * ureg.angstrom
     model_system.periodic_boundary_conditions = [True, True, True]
@@ -890,10 +890,10 @@ def test_simulation_replaces_malformed_existing_dos_entries():
         n_particles=2,
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.lattice_vectors = np.eye(3) * 5.43 * ureg.angstrom
     model_system.periodic_boundary_conditions = [True, True, True]
@@ -946,10 +946,10 @@ def test_simulation_drops_malformed_stale_dos_without_new_electronic_payload():
         n_particles=2,
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.lattice_vectors = np.eye(3) * 5.43 * ureg.angstrom
     model_system.periodic_boundary_conditions = [True, True, True]
@@ -986,10 +986,10 @@ def test_simulation_does_not_create_empty_electronic_properties():
         n_particles=2,
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.particle_states.append(
-        AtomsState(chemical_symbol='Si', atomic_number=14)
+        AtomState(chemical_symbol='Si', atomic_number=14)
     )
     model_system.lattice_vectors = np.eye(3) * 5.43 * ureg.angstrom
     model_system.periodic_boundary_conditions = [True, True, True]
