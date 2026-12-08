@@ -11,17 +11,17 @@ from nomad.datamodel.metainfo.workflow import Workflow
 from nomad.datamodel.results import Material, Relation, Results, System
 from nomad.units import ureg
 from nomad.utils import get_logger
-from nomad_simulations.schema_packages.atoms_state import (
-    AtomsState,
-    CGBeadState,
-    ParticleState,
-)
 from nomad_simulations.schema_packages.general import Simulation
 from nomad_simulations.schema_packages.model_system import (
     AlternativeRepresentation,
     GlobalCrystalSymmetry,
     LocalCrystalSymmetry,
     ModelSystem,
+)
+from nomad_simulations.schema_packages.particle_state import (
+    AtomState,
+    CGBeadState,
+    ParticleState,
 )
 
 from nomad_results_normalizer.normalizers.common import NOMADAtoms, material_id_bulk
@@ -41,8 +41,8 @@ def _make_bulk_model_system() -> ModelSystem:
     system.positions = np.array([[0.0, 0.0, 0.0], [1.35, 1.35, 1.35]]) * ureg.angstrom
     system.lattice_vectors = np.eye(3) * 5.43 * ureg.angstrom
     system.periodic_boundary_conditions = [True, True, True]
-    system.particle_states.append(AtomsState(chemical_symbol='Si', atomic_number=14))
-    system.particle_states.append(AtomsState(chemical_symbol='Si', atomic_number=14))
+    system.particle_states.append(AtomState(chemical_symbol='Si', atomic_number=14))
+    system.particle_states.append(AtomState(chemical_symbol='Si', atomic_number=14))
     return system
 
 
@@ -146,9 +146,9 @@ def test_topology_calculation_with_subsystem():
     )
 
     # Add particle states
-    root.particle_states.append(AtomsState(chemical_symbol='O', atomic_number=8))
-    root.particle_states.append(AtomsState(chemical_symbol='H', atomic_number=1))
-    root.particle_states.append(AtomsState(chemical_symbol='H', atomic_number=1))
+    root.particle_states.append(AtomState(chemical_symbol='O', atomic_number=8))
+    root.particle_states.append(AtomState(chemical_symbol='H', atomic_number=1))
+    root.particle_states.append(AtomState(chemical_symbol='H', atomic_number=1))
 
     # Add cell properties directly to ModelSystem.
     root.lattice_vectors = np.eye(3) * 10.0 * ureg.angstrom
@@ -194,8 +194,8 @@ def test_topology_root_populates_atoms_when_ase_conversion_fails(monkeypatch):
         n_particles=2,
     )
     root.periodic_boundary_conditions = [True, True, True]
-    root.particle_states.append(AtomsState(chemical_symbol='H', atomic_number=1))
-    root.particle_states.append(AtomsState(chemical_symbol='H', atomic_number=1))
+    root.particle_states.append(AtomState(chemical_symbol='H', atomic_number=1))
+    root.particle_states.append(AtomState(chemical_symbol='H', atomic_number=1))
     subsystem = ModelSystem(
         name='molecule',
         branch_label='molecule',
@@ -288,7 +288,7 @@ def test_topology_root_exports_mixed_particle_identities_without_partial_formula
         * ureg.angstrom,
         n_particles=3,
     )
-    root.particle_states.append(AtomsState(chemical_symbol='O', label='OW'))
+    root.particle_states.append(AtomState(chemical_symbol='O', label='OW'))
     root.particle_states.append(CGBeadState(bead_symbol='WN1', mass=72.0 * ureg.amu))
     root.particle_states.append(ParticleState(label='generic'))
     root.sub_systems.append(
@@ -331,7 +331,7 @@ def test_topology_root_pads_missing_particle_states_without_hydrogen():
         positions=np.zeros((2, 3)) * ureg.angstrom,
         n_particles=2,
     )
-    root.particle_states.append(AtomsState(chemical_symbol='O'))
+    root.particle_states.append(AtomState(chemical_symbol='O'))
     root.sub_systems.append(
         ModelSystem(
             name='particles',
@@ -370,10 +370,10 @@ def test_topology_calculation_prefers_representative_system():
         n_particles=2,
     )
     representative.particle_states.append(
-        AtomsState(chemical_symbol='H', atomic_number=1)
+        AtomState(chemical_symbol='H', atomic_number=1)
     )
     representative.particle_states.append(
-        AtomsState(chemical_symbol='H', atomic_number=1)
+        AtomState(chemical_symbol='H', atomic_number=1)
     )
     representative.lattice_vectors = np.eye(3) * 10.0 * ureg.angstrom
     representative.periodic_boundary_conditions = [True, True, True]
@@ -414,10 +414,10 @@ def test_topology_calculation_falls_back_to_topology_bearing_model_system():
         n_particles=2,
     )
     topology_system.particle_states.append(
-        AtomsState(chemical_symbol='H', atomic_number=1)
+        AtomState(chemical_symbol='H', atomic_number=1)
     )
     topology_system.particle_states.append(
-        AtomsState(chemical_symbol='H', atomic_number=1)
+        AtomState(chemical_symbol='H', atomic_number=1)
     )
     topology_system.sub_systems.append(
         ModelSystem(
@@ -435,10 +435,10 @@ def test_topology_calculation_falls_back_to_topology_bearing_model_system():
         n_particles=2,
     )
     representative_frame.particle_states.append(
-        AtomsState(chemical_symbol='H', atomic_number=1)
+        AtomState(chemical_symbol='H', atomic_number=1)
     )
     representative_frame.particle_states.append(
-        AtomsState(chemical_symbol='H', atomic_number=1)
+        AtomState(chemical_symbol='H', atomic_number=1)
     )
 
     simulation = Simulation()
@@ -472,7 +472,7 @@ def test_topology_root_normalizes_atomic_numbers_from_symbol_and_nat():
         n_particles=1,
     )
     root.periodic_boundary_conditions = [False, False, False]
-    root.particle_states.append(AtomsState(chemical_symbol='Sr', atomic_number=238))
+    root.particle_states.append(AtomState(chemical_symbol='Sr', atomic_number=238))
     root.sub_systems.append(
         ModelSystem(
             name='atom',
@@ -511,8 +511,8 @@ def test_topology_root_converts_unitless_geometry_to_meter_storage():
     )
     root.lattice_vectors = np.array([[5.0, 0.0, 0.0], [0.0, 5.0, 0.0], [0.0, 0.0, 5.0]])
     root.periodic_boundary_conditions = [True, True, True]
-    root.particle_states.append(AtomsState(chemical_symbol='Si', atomic_number=14))
-    root.particle_states.append(AtomsState(chemical_symbol='Si', atomic_number=14))
+    root.particle_states.append(AtomState(chemical_symbol='Si', atomic_number=14))
+    root.particle_states.append(AtomState(chemical_symbol='Si', atomic_number=14))
     root.sub_systems.append(
         ModelSystem(
             name='subsystem',
@@ -570,7 +570,7 @@ def test_topology_calculation_nested_subsystems():
     particle_data = [('O', 8), ('H', 1), ('H', 1), ('O', 8), ('H', 1), ('H', 1)]
     for symbol, atomic_num in particle_data:
         root.particle_states.append(
-            AtomsState(chemical_symbol=symbol, atomic_number=atomic_num)
+            AtomState(chemical_symbol=symbol, atomic_number=atomic_num)
         )
 
     # Add cell properties directly to ModelSystem.
@@ -649,7 +649,7 @@ def test_topology_calculation_multiple_same_label():
     particle_data = [('O', 8), ('H', 1), ('H', 1), ('O', 8), ('H', 1), ('H', 1)]
     for symbol, atomic_num in particle_data:
         root.particle_states.append(
-            AtomsState(chemical_symbol=symbol, atomic_number=atomic_num)
+            AtomState(chemical_symbol=symbol, atomic_number=atomic_num)
         )
 
     # Add two molecules with identical labels
@@ -699,7 +699,7 @@ def _nested_molecule_topology(molecule_names, monomer_names, molecule_order=(0, 
         n_particles=12,
     )
     for _ in range(12):
-        root.particle_states.append(AtomsState(chemical_symbol='C', atomic_number=6))
+        root.particle_states.append(AtomState(chemical_symbol='C', atomic_number=6))
 
     molecule_group = ModelSystem(
         name='group_0',
@@ -879,7 +879,7 @@ def test_topology_calculation_branch_label_types():
     ]
     for symbol, atomic_num in particle_data:
         root.particle_states.append(
-            AtomsState(chemical_symbol=symbol, atomic_number=atomic_num)
+            AtomState(chemical_symbol=symbol, atomic_number=atomic_num)
         )
 
     # Add monomer_group containing both ethylene molecules
@@ -941,9 +941,9 @@ def test_topology_calculation_no_positions():
     )
 
     # Add particle states but NO positions
-    root.particle_states.append(AtomsState(chemical_symbol='O', atomic_number=8))
-    root.particle_states.append(AtomsState(chemical_symbol='H', atomic_number=1))
-    root.particle_states.append(AtomsState(chemical_symbol='H', atomic_number=1))
+    root.particle_states.append(AtomState(chemical_symbol='O', atomic_number=8))
+    root.particle_states.append(AtomState(chemical_symbol='H', atomic_number=1))
+    root.particle_states.append(AtomState(chemical_symbol='H', atomic_number=1))
 
     subsystem = ModelSystem(
         name='molecule',
@@ -1027,7 +1027,7 @@ def test_topology_calculation_mismatched_label_atom_counts():
     )
 
     for _ in range(5):
-        root.particle_states.append(AtomsState(chemical_symbol='H', atomic_number=1))
+        root.particle_states.append(AtomState(chemical_symbol='H', atomic_number=1))
 
     # First molecule with 3 atoms
     mol1 = ModelSystem(
@@ -1065,8 +1065,6 @@ def test_topology_calculation_mismatched_label_atom_counts():
 
 def test_topology_calculation_cgbead_system():
     """Test coarse-grained system with CGBeadState particles and mass processing."""
-    from nomad_simulations.schema_packages.atoms_state import CGBeadState
-
     archive = EntryArchive(metadata=EntryMetadata())
 
     root = ModelSystem(
